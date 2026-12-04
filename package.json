@@ -1,0 +1,43 @@
+{
+  "name": "stalzone-caller-desk",
+  "version": "1.0.0",
+  "description": "Offline tactical board for STALZONE clan wars",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "^38.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "ru.stalzone.callerdesk",
+    "productName": "ШТАБ Caller Desk",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "index.html",
+      "style.css",
+      "app.js",
+      "main.cjs",
+      "preload.cjs",
+      "maps/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "portable"
+      ],
+      "icon": "build/icon.ico"
+    },
+    "portable": {
+      "artifactName": "SHTAB-Caller-Desk-Portable-v109.exe"
+    }
+  },
+  "allowScripts": {
+    "electron@38.8.6": true,
+    "electron-winstaller@5.4.0": true
+  }
+}

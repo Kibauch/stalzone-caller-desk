@@ -1,0 +1,282 @@
+*{box-sizing:border-box}body{margin:0;background:#0b100f;color:#e8eee8;font:13px 'Segoe UI',Arial,sans-serif}header{height:64px;background:#111715;border-bottom:1px solid #29312d;display:flex;align-items:center;justify-content:space-between;padding:0 20px}.logo{font-size:20px;font-weight:900;letter-spacing:2px}.logo span{color:#b9ec65}.logo small{font:10px Consolas;color:#839087;letter-spacing:1.2px;margin-left:10px}.headmeta{display:flex;gap:9px;align-items:center}button,select,input,textarea{font:inherit;color:inherit}button{background:#1a221e;border:1px solid #344038;border-radius:5px;padding:8px 11px;cursor:pointer}button:hover{border-color:#9cbe68}.bright{background:#b9ec65;border-color:#b9ec65;color:#13190f;font-weight:700}.offline{font:10px Consolas;color:#a8b7a9;margin-right:12px}main{display:grid;grid-template-columns:minmax(600px,1fr) 320px;height:calc(100vh - 64px);padding:14px;gap:13px}.board{min-width:0;display:flex;flex-direction:column;background:#111715;border:1px solid #29332d;border-radius:7px}.topbar{height:64px;flex-shrink:0;display:flex;align-items:center;gap:18px;padding:9px 14px;border-bottom:1px solid #28322c}.topbar>div:not(.zoom){display:flex;flex-direction:column;gap:4px}label{font:9px Consolas;letter-spacing:1.2px;color:#8b988f}select,input{background:#1a211d;border:1px solid #354039;border-radius:4px;padding:7px 9px;outline:none}.topbar input{width:240px}.zoom{margin-left:auto;display:flex;gap:6px;align-items:center;color:#b8c2ba}.zoom button{padding:5px 9px}.stage{position:relative;min-height:0;flex:1;background:#151b18;display:grid;place-items:center;overflow:hidden}canvas{width:100%;height:100%;object-fit:contain;cursor:crosshair}.status{position:absolute;bottom:12px;left:12px;background:#101613dd;border:1px solid #354039;padding:7px 10px;border-radius:4px;font:10px Consolas;color:#b8c3ba}.legend{height:32px;display:flex;justify-content:space-between;align-items:center;padding:0 12px;color:#758179;font:9px Consolas;letter-spacing:.5px}aside{background:#111715;border:1px solid #29332d;border-radius:7px;overflow:auto}.tools{padding:15px}h3{font:10px Consolas;letter-spacing:1.3px;color:#9aa69d;margin:0 0 11px}.toolgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.tool{height:49px;display:flex;align-items:center;justify-content:center;gap:5px;font-size:15px;padding:4px}.tool small{font-size:9px;color:#aab4ac}.tool.active{background:#293823;border-color:#8eae5c;color:#c7f27d}.control{border-top:1px solid #29332d;margin-top:14px;padding-top:12px}.control>label{display:block;margin-bottom:8px}.colors{display:flex;align-items:center;gap:8px}.colors button{width:23px;height:23px;border-radius:50%;padding:0;background:var(--c);border:2px solid #111}.colors button.chosen{outline:2px solid #ecf1e8}.colors input{height:28px;width:37px;padding:1px}.subtle{padding:6px 0;background:none;border:0;color:#b9ec65;font-size:11px}.phaseitem,.member{display:flex;gap:8px;align-items:center;padding:6px 8px;margin:4px 0;background:#19211c;border:1px solid #2e3931;border-radius:4px}.phaseitem input,.member input{min-width:0;flex:1;border:0;background:transparent;padding:3px}.phaseitem em{font:9px Consolas;color:#819087}.phaseitem b{color:#b9ec65}.member i{font-style:normal;color:#b9ec65}.member input{font-size:11px}textarea{width:100%;height:62px;resize:vertical;background:#19211c;border:1px solid #344038;border-radius:4px;padding:8px;font-size:11px}.bottom{border-top:1px solid #29332d;margin-top:13px;padding-top:12px;display:flex;align-items:center;gap:6px}.bottom>div{margin-right:auto}.bottom strong{display:block;font:19px Consolas;margin-top:4px}.bottom button{font-size:10px}.credit{font:9px/1.6 Consolas;color:#68756c;margin:12px 0 0}dialog{background:#151c18;border:1px solid #465346;border-radius:7px;color:#eee;padding:18px}dialog form{display:flex;gap:10px;align-items:center}dialog input{width:220px}@media(max-height:820px){aside .control{margin-top:9px;padding-top:8px}.credit{display:none}}
+.callgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.callgrid button{font-size:10px;padding:8px 6px;text-align:left;background:#1a211d}.callgrid button:hover{background:#293823;color:#d4ff8a}.toast{min-height:0;height:0;overflow:hidden;color:#c7f27d;font:10px Consolas;transition:all .15s}.toast.show{height:auto;min-height:22px;padding-top:7px}.phaseactions{display:flex;gap:5px;margin:6px 0}.phaseactions button{font-size:10px;padding:6px}.phaseactions .bright{flex:1}.phaseactive{border-color:#9cbe68;background:#222d23}.phasepick,.phase-del,.member button{padding:1px 5px;background:none;border:0;color:#9eb586}.member button{color:#78877b}.hotkeys{font:9px Consolas;color:#6d7a70;line-height:1.55;border-top:1px solid #29332d;padding-top:9px;margin-top:12px}.headmeta #import{padding-inline:10px}.headmeta button{white-space:nowrap}canvas{touch-action:none}
+.tablewrap{overflow-x:auto;border:1px solid #2e3931;border-radius:4px}.editTable{width:100%;border-collapse:collapse;min-width:540px;font-size:10px}.editTable.gearTable{min-width:820px}.editTable th{text-align:left;color:#839087;background:#151c18;font:9px Consolas;letter-spacing:.5px;padding:7px;position:sticky;top:0}.editTable td{border-top:1px solid #2a342d;padding:4px}.editTable input,.editTable select{width:100%;min-width:90px;padding:6px 5px;background:#171e1a;border:1px solid transparent;font-size:10px}.editTable input:focus,.editTable select:focus{border-color:#9cbe68}.editTable td:first-child input{min-width:120px}.editTable td:last-child{width:26px}.editTable td button{border:0;background:transparent;color:#7e8b81;padding:4px}.gearwrap{max-height:210px}.gearTable td:first-child input{min-width:110px}.credit{margin-top:8px}
+
+.squadbar{display:flex;gap:7px;align-items:center;margin-bottom:7px}.squadbar select{flex:1}.subhead{font:9px Consolas;color:#839087;letter-spacing:.5px;margin:4px 0 7px}.gearTable input[readonly]{color:#aab8a7;background:#141a16}
+aside{display:flex;flex-direction:column;overflow:hidden;min-width:0}.worktabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:8px;background:#101613;border-bottom:1px solid #29332d;flex:0 0 auto}.worktab{border:1px solid transparent;background:transparent;color:#89968d;font-size:11px;padding:9px 3px}.worktab.active{background:#293823;border-color:#536b3b;color:#d0f58d}.view{display:none;overflow:auto;min-height:0;flex:1}.view.active{display:block}.panelview{padding:16px}.tools{padding:15px;overflow:auto}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.sectionhead h3{margin:0}.sectionhead span{font:9px Consolas;color:#758179}.sectionhead h2{font-size:17px;margin:0 0 5px}.sectionhead p{font-size:10px;color:#859188;margin:0;line-height:1.5}.toolgroup{border-top:1px solid #29332d;padding-top:10px;margin-top:10px}.toolgroup>label{display:block;margin:0 0 7px}.toolgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.tool{height:45px;gap:4px;font-size:14px}.tool small{font-size:9px}.squadcard{border:1px solid #303b33;border-radius:6px;background:#171e1a;margin:8px 0;padding:9px}.squadcard.selected{border-color:#90b55b;background:#20291f}.squadcardtop{display:flex;align-items:center;gap:7px}.squadcardtop input{min-width:0;flex:1;font-weight:700}.squadcardtop button{font-size:10px;padding:6px 8px}.swatch{width:9px;height:9px;border-radius:50%;background:var(--c);flex:0 0 auto}.squadfields{display:grid;grid-template-columns:1fr 100px;gap:8px;margin-top:10px;align-items:end}.squadfields label{display:grid;gap:5px}.squadfields span{font:9px Consolas;color:#7e8a82;grid-column:1/-1}.addrow{margin-top:12px}.rosterwrap{margin-top:8px;max-height:calc(100vh - 250px)}.rosterwrap .editTable{min-width:610px}.gearwrap{max-height:calc(100vh - 245px);margin-top:9px}.buildhint{color:#7d8b81;font:10px/1.5 Consolas;margin-top:12px}.worktabs button{white-space:nowrap}.tools .bottom{position:sticky;bottom:0;background:#111715;padding-bottom:8px}.hotkeys{font-size:8px}.control{padding-top:10px;margin-top:10px}
+
+@media(min-width:1100px){main{grid-template-columns:minmax(600px,1fr) 370px}}.worktabs{position:sticky;top:0;z-index:2}
+.mapselectrow,.planrow{display:flex;align-items:center;gap:5px}.mapselectrow select{min-width:145px}.mapselectrow button,.planrow button{padding:7px 9px}.planselector{display:flex;flex-direction:column;gap:4px;min-width:260px}.planrow select{flex:1;min-width:100px}.planselector>input{padding:5px 8px;font-size:11px}.topbar{height:auto;min-height:70px;gap:11px}.topbar>div:not(.zoom){min-width:0}.topbar .zoom{flex:0 0 auto}.topbar select{font-size:10px}.topbar input#planname{width:100%}.planrow #deletePlan{color:#c1847a}.planrow #duplicatePlan{color:#a8ba9e}
+.templatecards{border:1px solid #2e3931;border-radius:5px;background:#151c18;padding:9px;margin:9px 0}.templatecards>label{display:block;margin-bottom:7px}.templatecards>div{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.templatecards button{padding:7px 4px;font-size:10px;color:#c5d0c6}.inspector{background:#171f1a;border:1px solid #849d5d;border-radius:5px;padding:10px!important}.inspector[hidden]{display:none}.objectkind{font-weight:700;color:#d4f497;margin:4px 0 8px}.objectCoordRow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0 9px;padding:7px 8px;background:#20291f;border:1px solid #354334;border-radius:4px}.objectCoordRow>div{display:flex;flex-direction:column;gap:4px}.objectCoordRow strong{font:700 13px Consolas;color:#d8e6d1}.objectCoordRow button{padding:5px 7px;font-size:10px;white-space:nowrap}.inspector input:not([type=range]){width:100%;margin:5px 0}.inspectrow{display:flex;gap:7px;align-items:center;margin-top:5px}.inspectrow input[type=color]{height:32px;width:40px;padding:2px}.inspectrow input[type=range]{flex:1}.inspectrow button{flex:1;font-size:10px;padding:7px}
+
+/* Caller mode keeps map geometry true and puts the active call over the map. */
+canvas{width:auto;height:auto;max-width:100%;max-height:100%;aspect-ratio:14/9;object-fit:contain}
+.callerHud{display:none}.caller-mode header{display:none}.caller-mode main{height:100vh;padding:6px;grid-template-columns:1fr;gap:0}.caller-mode .board{height:100%;min-height:0}.caller-mode aside{display:none}.caller-mode .callerHud{display:block;position:fixed;z-index:10;right:24px;top:24px;width:min(380px,calc(100vw - 32px));padding:16px;background:#101613f2;border:1px solid #718a4b;border-radius:8px;box-shadow:0 12px 40px #0009}.callerHudTop{display:flex;align-items:center;justify-content:space-between}.callerHudTop label,.callerHud small{font:10px Consolas;color:#99a79b}.callerHudTop button{padding:2px 8px;color:#aab8ad}.callerHud strong{display:block;margin:10px 0 14px;font-size:22px;line-height:1.35;color:#e8f4dc}.callerHudControls{display:flex;gap:6px}.callerHudControls button{flex:1;padding:9px 6px;font-size:12px}.callerHudControls button:disabled{opacity:.45;cursor:default}.callerHud small{display:block;margin-top:11px}
+/* Keep the roster and loadout as separate tables while fitting the caller sidebar without horizontal scrolling. */
+.rosterwrap,.gearwrap{overflow:visible;max-height:none;margin-top:9px;border:0}
+.editTable,.editTable.gearTable{display:block;width:100%;min-width:0;border-collapse:separate;font-size:11px}
+.editTable thead{display:none}
+.editTable tbody{display:grid;gap:8px}
+.editTable tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 7px;padding:7px;border:1px solid #2e3931;border-radius:6px;background:#171e1a}
+.editTable td{display:block;min-width:0;padding:4px 0;border:0}
+.editTable td::before{display:block;content:attr(data-label);margin:0 0 4px;color:#859188;font:9px Consolas;letter-spacing:.25px}
+.editTable input,.editTable select{box-sizing:border-box;width:100%;min-width:0;padding:8px 7px;font-size:11px;background:#141a16;border:1px solid #303b33;border-radius:4px}
+.editTable td:first-child input{min-width:0}
+#roster tr{grid-template-columns:minmax(0,1fr) 104px}
+#roster td:first-child{grid-column:1;grid-row:1}
+#roster td:nth-child(2){grid-column:1;grid-row:2}
+#roster td:nth-child(3){grid-column:1/-1;grid-row:3}
+#roster td:last-child{grid-column:2;grid-row:1;align-self:start;padding-top:5px}
+#roster td:last-child::before{content:none}
+#roster td:last-child .rosterrowactions{display:flex;justify-content:flex-end;gap:3px}
+#roster td:last-child button{width:30px;height:34px;padding:0;color:#aab8a9}
+#roster td:last-child button:disabled{opacity:.3;cursor:default}
+#roster td:last-child button.rosterdelete{color:#d28b7e}
+#builds tr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#builds td:first-child{grid-column:1/-1}
+#builds td:last-child{grid-column:1/-1}
+#builds td:first-child input{font-weight:700;color:#d4f497}
+@media(max-width:430px){.panelview{padding:12px}.editTable tr{gap:0 5px;padding:6px}.editTable input,.editTable select{padding:8px 5px;font-size:10px}}
+
+.phaseitem{display:flex;gap:5px;align-items:center;padding:5px 6px;margin:5px 0;background:#171e1a;border:1px solid #2e3931;border-radius:5px}
+.phaseitem.phaseactive{border-color:#90b55b;background:#20291f}
+.phaseitem input{flex:1;min-width:0;width:100%;padding:7px 6px;font-size:10px;background:#111713;border:1px solid #303b33}
+.phaseitem .phasepick{flex:0 0 25px;padding:4px 2px;color:#a8b7a9;background:#111713}
+.phaseitem.phaseactive .phasepick{color:#d7ff95;border-color:#78964c}
+.phaseorder{display:flex;gap:2px}
+.phaseitem .phaseorder button{padding:4px 6px;font-size:10px;color:#9eb586}
+.phaseitem .phaseorder .phase-del{color:#d28b7e}
+.phaseitem button:disabled{opacity:.35;cursor:default}
+
+.phaseactions select{flex:0 0 74px;min-width:0;padding:5px 4px;font-size:10px}
+.callerHudControls select{flex:0 0 78px;min-width:0;padding:7px 5px;font-size:11px}.callerHudControls #phaseAlertToggle{flex:0 0 32px;padding:7px 3px;font-size:14px}
+.bottom #resetTimer{padding:7px 8px;font-size:10px}
+
+#briefPng{color:#d8e6d3;border-color:#51624f}
+
+.rosterActions{display:flex;gap:7px;flex-wrap:wrap}.rosterActions button{padding:8px 10px;font-size:11px}
+.rosterImportForm{display:grid;gap:12px;min-width:min(560px,calc(100vw - 48px))}
+.rosterImportForm h2{margin:0 0 6px;font-size:18px}.rosterImportForm p{margin:0;color:#9aa69d;font-size:11px;line-height:1.5}
+.rosterImportForm textarea{height:240px;font:12px/1.5 Consolas,monospace}
+.rosterImportActions{display:flex;justify-content:flex-end;gap:7px;flex-wrap:wrap}
+
+.zoom #gridToggle.active{border-color:#9cbe68;background:#293823;color:#d4ff8a}
+.gridcoord{position:absolute;top:10px;right:10px;z-index:2;padding:7px 10px;border:1px solid #728858;border-radius:4px;background:#101613e8;color:#d9f4b4;font:700 15px Consolas;letter-spacing:1px;pointer-events:none}
+.caller-mode .gridcoord{left:12px;right:auto;top:12px}
+.phasehead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}.phasehead label{margin:0}.phasehead button{font-size:9px;padding:5px 7px;color:#a8b7a9}.phasehead button.active{border-color:#90b55b;background:#20291f;color:#d4ff8a}.phasehint{margin:0 0 7px;color:#748178;font:9px/1.45 Consolas}.phasecount{flex:0 0 auto;min-width:20px;text-align:center;padding:2px 4px;border-radius:8px;background:#232c25;color:#a9bb9a;font:9px Consolas}.phaseitem.phaseactive .phasecount{background:#304026;color:#d3f596}
+.callerHudTop label{flex:1}.callerHudTop #copyPhaseBrief{font-size:10px;padding:5px 8px;color:#d4f497;margin-right:6px}.callerHudTop #callerRosterToggle{font-size:10px;padding:5px 8px;color:#d4f497;margin-right:6px}.callerStatusSummary{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:9px 0 12px}.callerStatusCount{display:flex;align-items:center;justify-content:center;gap:4px;min-width:0;padding:5px 3px;background:#171e1a;border:1px solid #29342d;border-radius:4px;color:#aab5ab;font:9px Consolas}.callerStatusCount strong{font:700 11px Consolas}.callerStatusCount small{font:8px "Segoe UI",Arial,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.callerStatusCount.ready{color:#c7f27d;border-color:#3a4b30}.callerStatusCount.fight{color:#ffad6e;border-color:#5a3b2b}.callerStatusCount.down{color:#ff8984;border-color:#592d2d}.callerStatusCount.respawn{color:#90caff;border-color:#2d485c}.callerRosterPanel{margin-top:12px;padding-top:10px;border-top:1px solid #334135;max-height:calc(100vh - 250px);overflow:auto}.callerRosterPanel[hidden]{display:none}.callerRosterHead{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:8px;}.callerRosterActions{display:flex;gap:5px;flex-wrap:wrap;color:#9eae9d;font:9px Consolas;letter-spacing:.8px}.callerRosterHead button{padding:4px 7px;font-size:9px;color:#bdc9bc}.callSquad{padding:7px 0;border-top:1px solid #28352c}.callSquad:first-child{border-top:0}.callSquadHead{display:flex;align-items:center;gap:7px;margin:2px 0 6px}.callSquadHead strong{font-size:11px}.callSquadHead small{margin:0 2px 0 auto;color:#93a08f;font:9px Consolas}.callSquadReady{padding:3px 6px;font-size:9px;white-space:nowrap;color:#c7f27d;border-color:#3a4b30}.callSquadReady:disabled{opacity:.4;cursor:default}.callSquadDot{width:8px;height:8px;border-radius:50%;background:var(--c);flex:0 0 auto}.callMember{display:grid;grid-template-columns:24px minmax(0,1fr) 64px;align-items:center;gap:7px;width:100%;margin:3px 0;padding:6px 8px;text-align:left;background:#171e1a;border-color:#303b33}.callStatusIcon{width:20px;height:20px;display:grid;place-items:center;border-radius:50%;background:#29312c;color:#b5c2b5;font-size:13px}.callStatusIcon.ready{background:#273c23;color:#c7f27d}.callStatusIcon.fight{background:#493024;color:#ffad6e}.callStatusIcon.down{background:#482a2a;color:#ff8984}.callStatusIcon.respawn{background:#243647;color:#90caff}.callMemberName{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;color:#e3ebe1}.callMember small{margin:0;text-align:right;font:9px Consolas;color:#929e93}.callSquadEmpty{padding:8px;color:#8f9b90;font:10px Consolas}
+.phaseduration{flex:0 0 auto;min-width:28px;padding:3px 4px;border-radius:8px;background:#1e2b23;color:#b9ec65;text-align:center;font:9px Consolas}.phaseactive .phaseduration{background:#304026;color:#e0ffab}
+
+.phaseitem{flex-wrap:wrap}.phasecall-editor{flex:1 0 100%;min-width:0;border-top:1px solid #29332d;padding-top:5px;margin-top:3px}.phasecall-editor summary{cursor:pointer;color:#a8b59f;font:9px Consolas;list-style:none}.phasecall-editor summary::-webkit-details-marker{display:none}.phasecall-editor[open] summary{margin-bottom:5px}.phasecall-editor textarea{height:48px;min-height:44px;resize:vertical;font:10px/1.4 "Segoe UI",Arial,sans-serif}.callerCallText{white-space:pre-wrap;margin:-6px 0 14px;padding:10px 11px;background:#1a241b;border-left:3px solid #b9ec65;border-radius:4px;color:#d9e8d0;font-size:15px;line-height:1.45}.callerCallText[hidden]{display:none}
+
+.callerRoundClock{display:flex;align-items:center;justify-content:space-between;margin:9px 0 12px;padding:8px 10px;background:#171f19;border:1px solid #304032;border-radius:6px}.callerRoundClock label{font:9px Consolas;letter-spacing:1px;color:#8f9e91}.callerRoundClock strong{margin:2px 0 0;font:700 26px Consolas;color:#b9ec65}.callerRoundClock>div:last-child{display:flex;gap:5px}.callerRoundClock button{padding:7px 9px;font-size:11px}.callerRoundClock button:last-child{color:#b4c0b5}
+
+.playerBinding{display:grid;grid-template-columns:1fr;gap:4px;margin:6px 0 9px}.playerBinding[hidden]{display:none}.playerBinding select{width:100%;padding:7px 8px;font-size:10px}
+
+.phaseTimerTrack{height:5px;margin:0 0 11px;background:#27332a;border-radius:4px;overflow:hidden}.phaseTimerTrack[hidden]{display:none}.phaseTimerTrack span{display:block;height:100%;width:100%;background:#b9ec65;border-radius:4px;transition:width .45s linear,background-color .2s}.phaseTimerTrack.urgent span{background:#ff765a}
+
+.squadorder{display:flex;gap:2px;flex:0 0 auto}.squadorder button{min-width:25px;padding:4px 5px;color:#aab8a9}.squadorder button:disabled{opacity:.3;cursor:default}
+
+.squadActions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.squadActions button{font-size:11px;padding:8px 10px}.squadActions .bright{font-weight:700}
+
+.buildActions{display:flex;justify-content:flex-end;margin:8px 0}.buildActions button{font-size:10px;padding:7px 9px}
+
+.phasebuttonrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:3px}.phasebuttonrow>#duplicatePhase{font-size:10px;padding:5px 8px;color:#aab8a9}.phasebuttonrow>#addphase{margin-top:0}
+
+.phase-squad-calls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px}.phase-squad-call,.phase-general-call{display:grid;gap:4px;color:#aab8a7;font:9px Consolas}.phase-squad-call span{color:var(--c);font-weight:700}.phase-squad-call textarea{height:42px;min-height:38px}.callerSquadCalls{display:grid;gap:6px;margin:-4px 0 14px}.callerSquadCall{display:grid;grid-template-columns:minmax(74px,auto) 1fr;gap:9px;align-items:start;padding:8px 10px;background:#171e1a;border-left:3px solid var(--c);border-radius:4px;color:#d9e8d0;font-size:13px;line-height:1.4}.callerSquadCall strong{color:var(--c)}.callerSquadIdentity{display:grid;gap:3px;min-width:0}.callerSquadIdentity small{color:#87958a;font-size:10px;line-height:1.25;overflow-wrap:anywhere}.callerSquadCall span{white-space:pre-wrap}.callerSquadCalls[hidden]{display:none}@media(max-width:520px){.phase-squad-calls{grid-template-columns:1fr}.callerSquadCall{grid-template-columns:1fr;gap:3px}}
+
+.caller-mode .callerHud{max-height:calc(100vh - 48px);overflow-y:auto}
+
+
+.phaseAutoAdvance{display:flex;justify-content:flex-end;margin:-2px 0 7px}.phaseAutoAdvance label,.callerAutoAdvance{display:flex;align-items:center;gap:5px;color:#99a79b;font:9px Consolas}.phaseAutoAdvance input,.callerAutoAdvance input{accent-color:#b9ec65}.callerAutoAdvance{white-space:nowrap;padding:0 4px}.callerHud>.callerAutoAdvance{justify-content:flex-end;margin-top:6px}
+
+
+
+.mapnavigator{position:absolute;z-index:5;right:14px;bottom:14px;width:214px;padding:7px;background:#0c110fee;border:1px solid #687c4d;border-radius:6px;box-shadow:0 8px 26px #0009}.mapnavigator[hidden]{display:none}.mapnavigatorHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 2px 5px}.mapnavigatorHead label{color:#aeb9aa;font:8px Consolas;letter-spacing:.7px;white-space:nowrap}.mapnavigatorHead strong{color:#d9ff9b;font:700 10px Consolas}.mapnavigator canvas#navigatorCanvas{display:block;width:100%;height:auto;aspect-ratio:200/112;border-radius:3px;cursor:crosshair;touch-action:none}.zoom #navigatorToggle.active{border-color:#9cbe68;color:#c7f27d}@media(max-width:720px){.mapnavigator{right:8px;bottom:8px;width:170px}.mapnavigatorHead label{font-size:7px}}
+
+
+
+
+.mapObjectPanel{margin:12px 15px 16px;border:1px solid #29352d;border-radius:5px;background:#121814}.mapObjectPanel summary{display:flex;justify-content:space-between;cursor:pointer;padding:9px;color:#aab8a7;font:9px Consolas;letter-spacing:.8px}.mapObjectPanel summary span{color:#c7f27d}.mapObjectPanel>input,.mapObjectPanel>select{width:calc(100% - 14px);margin:0 7px 7px;padding:6px 8px;font-size:10px}.mapObjectPanel>select{color:#d8e2d6;background:#18201b;border:1px solid #2d3830;border-radius:4px}.mapObjectList{display:grid;gap:3px;max-height:230px;overflow:auto;padding:0 7px 7px}.mapObjectRow{display:grid;grid-template-columns:8px minmax(0,1fr) auto auto;gap:6px;align-items:center;width:100%;padding:5px 6px;text-align:left;background:#18201b;border-color:#2d3830}.mapObjectRow.selected{border-color:#b9ec65;background:#252f23}.mapObjectRow.otherPhase{opacity:.62}.mapObjectDot{width:7px;height:7px;border-radius:50%;background:var(--c)}.mapObjectName{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px}.mapObjectRow small,.mapObjectRow em{font:8px Consolas;color:#99a799;white-space:nowrap}.mapObjectRow em{font-style:normal;color:#c7f27d}.mapObjectEmpty{padding:10px;color:#829087;font:9px Consolas}
+
+.emptyTableRow td{text-align:center!important;padding:24px 12px!important;background:#141a16}.emptyTableRow strong,.emptyTableRow small{display:block}.emptyTableRow strong{color:#d7e6d1;font-size:12px}.emptyTableRow small{margin:6px 0 12px;color:#89968d;font-size:10px}.emptyStateButton{font-size:10px;padding:7px 10px;color:#d7f69a;background:#20291f;border-color:#536b3b}.mapUpdateGuide{margin:12px 15px 16px;border:1px solid #536b3b;border-radius:5px;background:#151c18}.mapUpdateGuide[hidden]{display:none}.mapUpdateGuide summary{cursor:pointer;padding:9px;color:#d0ee9e;font:9px Consolas;letter-spacing:.7px}.mapUpdateList{display:grid;gap:6px;padding:0 10px}.mapUpdateList>div{display:grid;grid-template-columns:125px minmax(0,1fr);gap:8px;align-items:start;padding:6px 7px;background:#1a221d;border-radius:4px}.mapUpdateList strong{color:#d8e6d1;font-size:10px}.mapUpdateList span,.mapUpdateGuide p{color:#9eaca0;font-size:10px;line-height:1.45}.mapUpdateGuide p{margin:10px;padding:8px;border-left:2px solid #8eae5c;background:#1a221d}.mapUpdateGuide>small{display:block;padding:0 10px 10px;color:#77867b;font:9px Consolas}
+.toolSearchRow{display:flex;gap:5px;margin:-3px 0 9px}.toolSearchRow input{flex:1;min-width:0;padding:7px 8px;font-size:10px}.toolSearchRow button{padding:4px 9px;color:#b9ec65}.toolSearchEmpty{padding:8px;margin:0 0 8px;border:1px dashed #46523e;border-radius:4px;color:#d6bb66;font:10px Consolas}.tool[hidden],.toolgroup[hidden],.templatecards[hidden],#clearToolSearch[hidden],#toolSearchEmpty[hidden]{display:none!important}
+
+.mapUpdateInteractions{display:grid;gap:5px;margin:0 10px 9px}.mapUpdateInteractions>label{margin-bottom:1px}.mapUpdateInteractions>div{display:grid;grid-template-columns:125px minmax(0,1fr);gap:8px;align-items:start;padding:6px 7px;background:#1a221d;border-radius:4px}.mapUpdateInteractions strong{color:#d8e6d1;font-size:10px}.mapUpdateInteractions span{color:#9eaca0;font-size:10px;line-height:1.45}.mapUpdateInteractions small{color:#77867b;font:9px/1.45 Consolas;margin-top:3px}
+
+.tool{position:relative}.tool kbd{position:absolute;top:3px;right:4px;padding:1px 3px;border:1px solid #35443a;border-radius:3px;background:#131a16;color:#85968a;font:8px/1.2 Consolas}.tool.active kbd{border-color:#536b3b;background:#20291f;color:#c7f27d}
+
+.caller-mode .callerHud{max-height:calc(100vh - 48px);overflow-y:auto}.callerHudTop{gap:5px}.callerHudTop #callerToolsToggle{color:#c7f27d}.callerToolsPanel{margin:8px 0 12px;padding:8px;border:1px solid #35443a;border-radius:6px;background:#151d18;max-height:min(42vh,360px);overflow:auto}.callerToolsHeading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 7px}.callerToolsHeading span{color:#859188;font:9px Consolas}.callerToolGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.callerToolGrid .tool{height:42px;padding:4px 2px;gap:2px;font-size:12px}.callerToolGrid .tool small{font-size:8px;line-height:1.05;text-align:center}.callerToolGrid .tool kbd{top:2px;right:2px}
+
+.callerQuickToolsHeading{display:flex;align-items:baseline;justify-content:space-between;gap:6px;margin:8px 0 5px}.callerQuickToolsHeading span{color:#859188;font:8px Consolas}.callerQuickTools{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:0 0 10px}.callerQuickTools .tool{height:42px;padding:4px 1px;gap:2px;font-size:12px}.callerQuickTools .tool small{font-size:7px;line-height:1;text-align:center}.callerQuickTools .tool kbd{top:2px;right:2px}
+
+.callerToolSettings{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(100px,.9fr);gap:8px;align-items:end;margin:0 0 8px;padding:8px;background:#151d18;border:1px solid #35443a;border-radius:6px}.callerToolSettings>div{min-width:0}.callerToolSettings label{display:block;margin:0 0 4px;font-size:8px}.callerToolSettings select,.callerToolSettings input:not([type=color]){width:100%;min-width:0;padding:6px;font-size:10px}.callerToolSettings #callerMarkerSettings{display:grid;grid-template-columns:minmax(0,1fr) 90px;gap:6px;grid-column:1/-1}.callerMarkerSettings label,#callerMarkerSettings label{display:grid;gap:4px;min-width:0}.callerColors{display:flex;align-items:center;gap:5px}.callerColors button{width:18px;height:18px;padding:0;border-radius:50%;background:var(--c);border-color:#303b33}.callerColors button[data-color="#ff623f"]{--c:#ff623f}.callerColors button[data-color="#59a9ff"]{--c:#59a9ff}.callerColors button[data-color="#b9ec65"]{--c:#b9ec65}.callerColors button[data-color="#f3d45c"]{--c:#f3d45c}.callerColors button.chosen{outline:2px solid #ecf1e8}.callerColors input{width:28px;height:24px;padding:1px}.callerActionTools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:0 0 10px}.callerActionTools button{padding:6px 3px;font-size:9px;white-space:nowrap}
+
+.callerToolSettings #callerPlayerSettings{grid-column:1/-1;min-width:0}.callerToolSettings #callerPlayerSettings label{display:grid;gap:4px}
+
+.callerStatusEmpty{grid-column:1/-1;display:flex;align-items:center;justify-content:center;min-height:42px;padding:8px 10px;border:1px dashed #536b3b;border-radius:5px;color:#c7e989;font:10px Consolas;text-align:center}.callerRosterEmptyState{padding:16px 10px;text-align:center;border:1px dashed #46523e;border-radius:6px;background:#151d18}.callerRosterEmptyState strong{display:block;color:#d9ebcb;font-size:15px}.callerRosterEmptyState p{color:#9eaca0;font-size:11px;line-height:1.45;margin:8px 0 12px}.callerRosterEmptyState button{background:#b9ec65;color:#13190f;border-color:#b9ec65;font-weight:700}
+
+.callerHudTop .callerDragHandle{flex:0 0 24px;padding:3px 4px;color:#8da084;cursor:grab;touch-action:none}.callerHudTop .callerDragHandle:active{cursor:grabbing}.callerHudTop #callerHudCompact{flex:0 0 26px;padding:3px 4px;color:#c7f27d}.callerHud.is-compact{width:min(460px,calc(100vw - 24px));padding:10px 12px;overflow:visible}.callerHud.is-compact>.callerHudTop~:not(#callerQuickTools):not(#callerToolHint):not(.callerToolSettings):not(.callerActionTools){display:none}.callerHud.is-compact .callerQuickTools{margin:8px 0 0}.callerHud.is-compact .callerHudTop{margin-bottom:0}
+
+.callerToolCard{display:grid;grid-template-columns:minmax(0,1fr) 28px;gap:3px;min-width:0}.callerToolCard>.tool{width:100%;height:48px}.callerToolPin{padding:2px;color:#a6b29f;font-size:14px}.callerToolPin[aria-pressed="true"]{color:#c7f27d;border-color:#536c37;background:#25321f}.callerToolsHeading span{max-width:60%;text-align:right}
+
+.templatecards{padding:0}.templatecards>summary{padding:10px;cursor:pointer;color:#d4f497;font:10px Consolas;letter-spacing:.5px;list-style-position:inside}.templatecards[open]>summary{border-bottom:1px solid #2e3931}.templatecardsContent{padding:0 9px 9px}.templatecardsContent>label{display:block;margin:7px 0;color:#8e9b90;font-size:10px}.templatecardsContent>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.scenarioPreviewDialog{width:min(720px,calc(100vw - 32px));max-height:calc(100vh - 40px);padding:16px;overflow:hidden}.scenarioPreviewDialog::backdrop{background:#050807c9}.scenarioPreviewHead{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #334135;padding-bottom:8px}.scenarioPreviewHead label{font:10px Consolas;letter-spacing:1px;color:#99a79b}.scenarioPreviewHead h2{margin:5px 0;color:#d4f497;font-size:20px}.scenarioPreviewHead button{padding:4px 11px}.scenarioPreviewWarning{margin:10px 0;padding:9px 10px;border-left:3px solid #d5b751;background:#29291d;color:#d8d1b2;font-size:11px}.scenarioPreviewList{max-height:min(56vh,520px);overflow:auto;padding-right:4px}.scenarioPreviewPhase{padding:10px 0;border-bottom:1px solid #29342d}.scenarioPreviewPhase h3{margin:0 0 5px;color:#e5efdd;font-size:13px}.scenarioPreviewPhase>p{margin:0 0 7px;color:#b9c5b8;font-size:11px;line-height:1.45}.scenarioPreviewTeams{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:5px}.scenarioPreviewTeams>div{padding:6px 8px;border:1px solid #2e3931;border-radius:4px;background:#171e1a;color:#aab8ab;font-size:10px;line-height:1.4}.scenarioPreviewTeams strong{color:#c7f27d}.scenarioPreviewActions{display:flex;justify-content:flex-end;gap:7px;padding-top:12px}
+
+.callerHud.is-compact .callerToolSettings{grid-template-columns:minmax(0,1fr);margin:7px 0;padding:7px}.callerHud.is-compact .callerToolSettings .callerColorSettings{grid-column:1/-1}
+
+.callerToolHint{margin:-5px 0 8px;padding:7px 9px;border:1px solid #35443a;border-radius:4px;background:#151d18;color:#aab8a7;font:10px/1.35 Consolas}.callerToolHint.is-ready{border-color:#516b37;background:#20291f;color:#d4f497}.callerToolHint.is-ready::before{content:"● ";color:#b9ec65}.callerCallBrief{margin:2px 0 9px;border-top:1px solid #29342d;border-bottom:1px solid #29342d}.callerCallBrief>summary{padding:7px 2px;cursor:pointer;color:#aab8a7;font:9px Consolas;letter-spacing:.5px;list-style-position:inside}.callerCallBrief[open]>summary{border-bottom:1px solid #29342d;color:#d4f497}.callerCallBrief>#callerPhaseText{margin:8px 0;font-size:15px}.callerCallBrief .callerCallText{margin:0 0 8px;font-size:12px}.callerCallBrief .callerSquadCalls{margin:0 0 8px}.callerHud.is-compact .callerToolHint{margin-bottom:0}
+
+.customMarkerDialog{width:min(560px,calc(100vw - 28px));max-height:calc(100vh - 32px);padding:16px;overflow:auto;background:#111713;border:1px solid #536b3b;border-radius:8px;color:#dce7d7}.customMarkerDialog::backdrop{background:#050807c9}.customMarkerDialog>p{margin:10px 0;color:#aab8a7;font-size:12px;line-height:1.45}.customMarkerHead{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #334135;padding-bottom:8px}.customMarkerHead label{font:9px Consolas;letter-spacing:1px;color:#99a79b}.customMarkerHead h2{margin:4px 0 0;color:#d4f497;font-size:20px}.customMarkerHead button{padding:3px 10px}.customMarkerCreate{display:grid;grid-template-columns:minmax(0,1fr) 72px auto;gap:6px;margin:10px 0}.customMarkerCreate input{min-width:0;padding:7px 8px}.customMarkerCreate button{white-space:nowrap}.customMarkerTypeList{display:grid;gap:5px;max-height:40vh;overflow:auto}.customMarkerRow{display:grid;grid-template-columns:minmax(0,1fr) 72px 32px;gap:6px}.customMarkerRow input{min-width:0;padding:6px 8px}.customMarkerRow button{padding:4px;color:#ff9c86}.customMarkerEmpty{padding:12px;text-align:center;border:1px dashed #35443a;color:#8f9b90;font-size:11px}.callerToolSettings #callerMarkerSettings{grid-template-columns:minmax(0,1fr) 78px auto;align-items:end}.callerToolSettings #callerManageMarkerTypes{align-self:end;padding:6px 7px;font-size:9px;white-space:nowrap}.control #manageMarkerTypes{margin-top:5px;padding:5px 7px;font-size:10px}
+
+.callerToolSettings #callerMarkerSettings[hidden],.callerToolSettings #callerPlayerSettings[hidden]{display:none}
+
+/* Caller mode is an always-visible action instrument; brief and roster are secondary. */
+.caller-mode .callerHud{width:min(520px,calc(100vw - 32px));padding:12px;background:#101613f5;border-color:#78964b}
+.callerHudTop label{font:700 10px Consolas,monospace;letter-spacing:.55px;color:#c5d5bf}
+.callerToolsPanel{margin:8px 0 8px;padding:8px;background:#131a15;max-height:min(46vh,430px)}
+.callerToolsHeading{margin-bottom:8px}
+.callerToolsHeading label{font:700 10px Consolas,monospace;letter-spacing:.7px;color:#d4f497}
+.callerToolsHeading span{font-size:9px}
+.callerToolGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.callerToolGrid>.tool{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;height:46px;padding:4px 3px;background:#1a231d;border:1px solid #35443a;border-radius:5px;color:#dce7dc;font-size:16px;line-height:1}
+.callerToolGrid>.tool small{font:9px/1.1 "Segoe UI",Arial,sans-serif;color:#aab8a7;white-space:nowrap}
+.callerToolGrid>.tool:hover{border-color:#718d4a;background:#202b22}
+.callerToolGrid>.tool.active{border-color:#a6d65a;background:#293921;box-shadow:inset 0 0 0 1px #8db649;color:#d4f497}
+.callerToolHint{margin:0 0 7px}
+.callerHud.is-compact>.callerHudTop~:not(#callerToolsPanel):not(#callerToolHint):not(.callerToolSettings):not(.callerActionTools){display:none}
+.callerHud.is-compact .callerToolsPanel{max-height:min(46vh,430px);margin-top:8px}
+@media(max-width:520px){.caller-mode .callerHud{right:8px;top:8px;width:calc(100vw - 16px);max-height:calc(100vh - 16px)}.callerToolGrid{grid-template-columns:repeat(3,minmax(0,1fr))}.callerToolsPanel{max-height:40vh}}
+
+
+/* Caller mode is a map tool dock; call narration stays one click away. */
+.caller-mode .callerHud{width:min(440px,calc(100vw - 28px));padding:10px;background:#101613f5;border-color:#78964b;max-height:calc(100vh - 24px)}
+.callerHudTop{gap:4px}
+.callerHudTop label{font:700 10px Consolas,monospace;letter-spacing:.55px;color:#c5d5bf}
+.callerToolsPanel{margin:6px 0;padding:5px;background:#131a15;max-height:min(66vh,680px);overflow:auto}
+.callerToolsHeading{margin:2px 2px 6px}
+.callerToolsHeading span{display:none}
+.callerToolGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.callerToolGrid>.tool{height:42px;padding:3px 2px}
+.callerToolGrid>.tool small{font-size:8px}
+.callerToolHint{margin:0 0 6px;padding:6px 8px}
+.callerToolSettings{margin:0 0 6px;padding:6px;gap:6px}
+.callerActionTools{margin:0 0 6px}
+.callerOperations{margin:5px 0;border-top:1px solid #29342d;border-bottom:1px solid #29342d}
+.callerOperations>summary{padding:7px 2px;cursor:pointer;color:#aab8a7;font:9px Consolas;letter-spacing:.5px;list-style-position:inside}
+.callerOperations[open]>summary{color:#d4f497;border-bottom:1px solid #29342d}
+.callerOperations .callerRoundClock{margin:6px 0;padding:6px 8px}
+.callerOperations .callerHudControls{margin:0 0 4px}
+.callerOperations .callerAutoAdvance{margin:4px 0 7px}
+.callerHud.is-compact>.callerHudTop~:not(#callerToolsPanel):not(#callerToolHint):not(.callerToolSettings):not(.callerActionTools):not(#callerOperations){display:none}
+@media(max-width:520px){.caller-mode .callerHud{right:8px;top:8px;width:calc(100vw - 16px);max-height:calc(100vh - 16px)}.callerToolGrid{grid-template-columns:repeat(4,minmax(0,1fr))}.callerToolsPanel{max-height:58vh}}
+
+.callerToolCard{grid-template-columns:minmax(0,1fr) 22px;gap:2px}
+.callerToolCard>.tool{width:100%;height:42px}
+.callerToolCard>.tool.active{border-color:#a6d65a;background:#293921;box-shadow:inset 0 0 0 1px #8db649;color:#d4f497}
+.callerToolPin{width:22px;min-width:22px;padding:0;color:#829080;font-size:15px;line-height:1}
+.callerToolPin[aria-pressed="true"]{color:#d4f497;border-color:#536c37;background:#25321f}
+.callerToolCard.is-pinned>.tool{border-color:#536c37}
+
+.callerActionTools{grid-template-columns:repeat(4,minmax(0,1fr))}
+.callerOperations>summary{color:#d4f497}.callerOperations[open]>summary{padding-bottom:8px}.callerCallBrief{display:grid;gap:8px;margin:6px 0 9px;padding:8px;border:1px solid #344338;border-radius:6px;background:linear-gradient(145deg,#17211a,#111713)}.callerPhaseRail{display:flex;gap:5px;overflow-x:auto;padding:1px 0 5px}.callerPhaseStep{flex:0 0 28px;width:28px;height:28px;padding:0;border-radius:50%;font:700 11px Consolas;color:#9eaa9f;background:#141a16;border-color:#39443b}.callerPhaseStep.active{color:#172011;background:#b9ec65;border-color:#b9ec65;box-shadow:0 0 0 3px #b9ec6525}.callerPhaseStep.done{border-color:#86b44b;color:#c5ed83}.callerPhaseStep.active.done{color:#172011}.callerCallHeader{display:flex;align-items:center;justify-content:space-between;gap:8px}.callerCallHeader>div{display:grid;gap:4px;min-width:0}.callerCallHeader label{color:#92a08f;font:9px Consolas;letter-spacing:.7px}.callerCallHeader strong{font-size:15px;line-height:1.2;color:#edf4e9}.callerCallHeader button,.callerCommandActions button{flex:0 0 auto;padding:7px 9px;font-size:10px;color:#d4f497;border-color:#455a36}.callerCallBrief .callerCallText{margin:0;padding:9px 10px;background:#1a241b;border-left:3px solid #b9ec65;border-radius:4px;color:#d9e8d0;font-size:13px;line-height:1.45}.callerCallBrief .callerSquadCalls{display:grid;gap:6px;margin:0}.callerSquadCall{grid-template-columns:74px minmax(0,1fr);gap:7px 9px;padding:8px;background:#131a15;border:1px solid #2e3931;border-left:3px solid var(--c)}.callerSquadCall>span{font-size:12px;line-height:1.4}.callerSquadAck{grid-column:2;justify-self:start;padding:4px 8px;font-size:9px;color:#b9c5ba}.callerSquadAck.is-acked,.callerCommandActions button.is-acked{color:#d4f497;border-color:#6b8a43;background:#25321f}.callerCommandActions{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid #2b382d;padding-top:7px}.callerCommandActions span{color:#9ba99a;font:9px Consolas;text-align:right}.callerHud.is-compact .callerOperations:not([open])>summary{display:block}@media(max-width:520px){.callerSquadCall{grid-template-columns:1fr;gap:5px}.callerSquadAck{grid-column:1}.callerCallHeader{align-items:flex-start;flex-direction:column}.callerCallHeader button{align-self:flex-start}}
+.callerSquadFocus{grid-column:2;justify-self:start;padding:4px 8px;font-size:9px;color:#a8c879;border-color:#3a4b30}.callerSquadFocus:disabled{opacity:.55;cursor:not-allowed}
+
+/* Caller mission console: direct map tools and editable assignments live in the caller workspace. */
+.callerHud{width:min(500px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain;scrollbar-color:#42543e #111713}
+.callerConsoleHead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:3px 0 10px;border-bottom:1px solid #2e3b30}
+.callerConsoleHead label,.callerDeskRow>label,.callerEditorLabel{display:block;color:#9eae9d;font:9px Consolas,monospace;letter-spacing:1px}
+.callerConsoleHead strong{display:block;margin:5px 0 0;color:#e3efd9;font-size:19px;line-height:1.2}
+.callerConsoleHead button{flex:0 0 auto;padding:7px 9px;color:#d4f497;font-size:10px}
+.callerCommandDesk{margin:10px 0;padding:9px;background:#151c17;border:1px solid #2a382c;border-radius:6px}
+.callerDeskRow{display:grid;grid-template-columns:1fr minmax(110px,1.3fr) auto;align-items:center;gap:8px;margin-bottom:8px}
+.callerDeskRow select{min-width:0;padding:6px 8px;font-size:11px}
+.callerDeskRow>span{color:#92a08f;font:9px Consolas;white-space:nowrap}
+.callerActionGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.callerActionGrid button{min-width:0;padding:8px 3px;background:#1a231d;border-color:#334337;color:#d5e0d2;font-size:10px;white-space:nowrap}
+.callerActionGrid button:hover,.callerActionGrid button.active{border-color:#9cbd56;background:#29351f;color:#d4f497}
+.callerDeskHint{display:flex;align-items:center;gap:5px;margin-top:7px;color:#9aa79b;font:9px Consolas}
+.callerDeskHint span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.callerDeskHint button{padding:4px 7px;font-size:9px}
+.callerMissionConsole .callerPhaseRail{margin:9px 0}
+.callerMissionConsole .callerEditorLabel{display:flex;justify-content:space-between;gap:8px;margin:6px 0}
+.callerMissionConsole .callerEditorLabel span{font:9px "Segoe UI",Arial,sans-serif;letter-spacing:0;color:#859286}
+.callerCallEditor{width:100%;min-height:54px;height:58px;resize:vertical;padding:9px 10px;background:#161e18;border:1px solid #354436;border-left:3px solid #b9ec65;border-radius:4px;color:#e0eadc;font:13px/1.4 "Segoe UI",Arial,sans-serif}
+.callerCallEditor:focus,.callerSquadEditor:focus{border-color:#b9ec65;outline:1px solid #536c36}
+.callerMissionConsole .callerSquadCalls{display:grid;gap:6px;margin:8px 0;max-height:min(230px,30vh);overflow:auto;padding-right:2px}
+.callerMissionConsole .callerSquadCall{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 8px;margin:0;padding:8px;border:1px solid #303d32;border-left:3px solid var(--c);background:#151c17}
+.callerMissionConsole .callerSquadCall.is-selected{border-color:#829d4a;border-left-color:#b9ec65;background:#192219}
+.callerMissionConsole .callerSquadHead{grid-column:1/-1;margin:0}
+.callerMissionConsole .callerSquadIdentity{display:flex;align-items:baseline;gap:7px;min-width:0}
+.callerMissionConsole .callerSquadIdentity strong{font-size:11px;white-space:nowrap}
+.callerMissionConsole .callerSquadIdentity small{margin:0;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.callerSquadEditor{grid-column:1/-1;width:100%;height:42px;min-height:38px;resize:vertical;padding:7px 8px;background:#101713;border-color:#2d3a30;color:#d8e2d5;font:11px/1.35 "Segoe UI",Arial,sans-serif}
+.callerSquadControls{grid-column:1/-1;display:flex;gap:5px;justify-content:flex-end}
+.callerSquadControls button{padding:4px 7px;font-size:9px}
+.callerMissionConsole .callerSquadAck{color:#cde99b}
+.callerMissionConsole .callerSquadAck.is-acked{color:#18210f;background:#b9ec65;border-color:#b9ec65}
+.callerMissionConsole .callerCommandActions{margin:8px 0 3px}
+.callerHud.is-compact{width:min(500px,calc(100vw - 24px));max-height:none;overflow:visible}
+@media(max-width:520px){.callerHud{right:10px;top:10px;width:calc(100vw - 20px);max-height:calc(100dvh - 20px);padding:11px}.callerActionGrid{grid-template-columns:repeat(4,minmax(0,1fr))}.callerConsoleHead strong{font-size:16px}.callerMissionConsole .callerSquadCall{padding:7px}}
+
+.callerToolsPanel{margin:4px 0 8px;padding:0;border-bottom:1px solid #29342d}.callerToolsPanel>summary{padding:7px 3px;cursor:pointer;list-style:none;color:#aab8a7;font:9px Consolas,monospace;letter-spacing:.7px}.callerToolsPanel>summary::-webkit-details-marker{display:none}.callerToolsPanel[open]>summary{color:#d4f497}.callerToolsPanel .callerToolsHeading{display:flex;justify-content:space-between;gap:8px;padding:4px 2px;color:#87968a;font:9px Consolas,monospace}.callerToolsPanel .callerToolGrid{padding-bottom:8px}
+
+.callerStatusCount{appearance:none;cursor:pointer;font:9px Consolas,monospace;text-align:center}.callerStatusCount:hover,.callerStatusCount.is-filtered{background:#263522;border-color:#94b657;color:#d4f497}.callerStatusCount:focus-visible{outline:2px solid #b9ec65;outline-offset:1px}.callerRosterFilterState{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px;padding:5px 7px;background:#1a231b;border:1px solid #344432;border-radius:4px;color:#d4f497;font:9px Consolas,monospace}.callerRosterFilterState button{padding:3px 6px;font-size:9px}.callerRosterPanel[hidden]{display:none}
+
+.callerHudTop #callerMapIntel{font-size:10px;padding:5px 7px;color:#d4f497;margin-right:5px}.mapUpdateInteractions>div{grid-template-columns:110px minmax(0,1fr) auto;align-items:center}.mapUpdateAction{padding:5px 7px;font-size:9px;white-space:nowrap;color:#cfe99b}.mapIntelDialog{width:min(720px,calc(100vw - 32px));max-width:720px;max-height:min(86dvh,780px);margin:auto;padding:16px;background:#101613;border:1px solid #718a4b;border-radius:8px;color:#e3ebe1;box-shadow:0 16px 70px #000b}.mapIntelDialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr);gap:10px}.mapIntelDialog::backdrop{background:#050806b8;backdrop-filter:blur(3px)}.mapIntelHeader{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:9px;border-bottom:1px solid #334135}.mapIntelHeader label{color:#9eae9d;font:9px Consolas;letter-spacing:1px}.mapIntelHeader h3{margin:5px 0 0;color:#e4eedb;font-size:17px}.mapIntelHeader button{width:30px;height:30px;padding:0;color:#cbd6c7}.mapIntelContent{min-height:0;overflow:auto;overscroll-behavior:contain}.mapIntelContent .mapUpdateList,.mapIntelContent .mapUpdateInteractions{gap:7px}.mapIntelContent .mapUpdateList>div,.mapIntelContent .mapUpdateInteractions>div{padding:8px;background:#171e19}.mapIntelContent .mapUpdateList strong,.mapIntelContent .mapUpdateInteractions strong{font-size:11px}.mapIntelContent .mapUpdateList span,.mapIntelContent .mapUpdateInteractions span{font-size:11px}.mapIntelContent>small{display:block;margin:10px;color:#819083;font:9px Consolas}@media(max-width:600px){.mapIntelDialog{padding:12px}.mapUpdateInteractions>div{grid-template-columns:1fr;gap:5px}.mapIntelHeader h3{font-size:14px}}
+
+.callerHudTop .callerContextLabel{display:grid;align-content:center;gap:3px;min-width:0;line-height:1.15}.callerHudTop .callerContextLabel>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#d0dfc8;font-size:10px}.callerHudTop .callerContextLabel>small{font:8px Consolas,monospace;letter-spacing:.65px;color:#99a79b}
+
+/* Caller HUD is an action dock: map actions are immediate, call text is secondary. */
+.caller-mode .callerHud{display:flex;flex-direction:column;gap:6px;width:min(410px,calc(100vw - 28px));max-height:calc(100dvh - 24px);padding:11px;background:#101613f5;border-color:#78964b}
+.caller-mode .callerHudTop{flex:0 0 auto;padding-bottom:6px;border-bottom:1px solid #2e3b30}
+.caller-mode .callerHudTop .callerContextLabel{flex:1}
+.caller-mode .callerStatusSummary{flex:0 0 auto;margin:0}
+.caller-mode .callerCommandDesk{flex:0 0 auto;margin:0;padding:9px;background:linear-gradient(160deg,#18221a,#121814);border:1px solid #40533a;border-radius:7px}
+.callerDeskHeading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 8px}
+.callerDeskHeading strong{margin:0;color:#d4f497;font-size:13px}
+.callerDeskHeading span{color:#8f9d90;font-size:9px;text-align:right}
+.caller-mode .callerDeskRow{grid-template-columns:auto minmax(0,1fr) auto;margin-bottom:7px}
+.caller-mode .callerDeskRow>label{font-size:8px}
+.caller-mode .callerDeskRow select{padding:7px 8px;font-size:11px}
+.caller-mode .callerActionGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.caller-mode .callerActionGrid button{min-height:38px;padding:7px 4px;font-size:11px;font-weight:650}
+.caller-mode .callerActionGrid button.active{box-shadow:inset 0 0 0 1px #b9ec65,0 0 14px #b9ec651c}
+.caller-mode .callerDeskHint{min-height:25px;margin-top:6px;padding-top:6px;border-top:1px solid #29372b}
+.caller-mode .callerToolsPanel{flex:0 0 auto;margin:0;padding:0 7px;background:#141b16;border-color:#2d3b30}
+.caller-mode .callerToolsPanel>summary{padding:7px 2px;color:#aab8a7}
+.caller-mode .callerToolHint,.caller-mode .callerToolSettings,.caller-mode .callerActionTools{flex:0 0 auto;margin:0}
+.caller-mode .callerOperations{flex:0 0 auto;margin:0;border:1px solid #2c3930;border-radius:5px;background:#121814}
+.caller-mode .callerOperations>summary{padding:8px 9px;color:#aebeaa;font-weight:700;list-style-position:inside}
+.caller-mode .callerOperations[open]>summary{color:#d4f497;border-bottom:1px solid #2c3930}
+.caller-mode .callerCallBrief{margin:0;padding:8px;border:0;background:transparent}
+.caller-mode .callerRoundClock{flex:0 0 auto;margin:0;padding:7px 9px}
+.caller-mode .callerHudControls{flex:0 0 auto;margin:0}
+.caller-mode .callerHud>small{flex:0 0 auto;margin:0;padding-top:5px;border-top:1px solid #29342d;font-size:8px}
+.caller-mode .callerRosterPanel{flex:1;min-height:0;overflow:auto}
+.caller-mode .callerHud.is-compact{display:flex;width:min(410px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto}
+.caller-mode .callerHud.is-compact>.callerHudTop~:not(#callerCommandDesk):not(#callerToolHint):not(.callerToolSettings):not(.callerActionTools):not(#callerOperations):not(.callerRoundClock):not(.callerHudControls):not(.callerRosterPanel):not(small):not(.callerToolsPanel){display:none}
+.caller-mode .callerHud.is-compact .callerCommandDesk{display:block}
+@media(max-width:520px){.caller-mode .callerHud{right:8px;top:8px;width:calc(100vw - 16px);max-height:calc(100dvh - 16px);padding:8px}.caller-mode .callerDeskHeading span{max-width:48%}.caller-mode .callerActionGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.callerActivePhase{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px;padding:8px 9px;border-left:3px solid #b9ec65;border-radius:4px;background:#1a241b}
+.callerActivePhase>div{min-width:0}
+.callerActivePhase label{display:block;color:#9eae9d;font:8px Consolas;letter-spacing:.8px}
+.callerActivePhase strong{display:block;overflow:hidden;margin:4px 0 0;color:#e3efd9;font-size:13px;line-height:1.25;text-overflow:ellipsis}
+.callerActivePhase button{flex:0 0 auto;padding:6px 9px;color:#d4f497;font-size:10px}
+.caller-mode .callerDeskHeading{margin-bottom:6px}
+.caller-mode .callerActivePhase{margin-bottom:7px}
+.caller-mode .callerOperations>summary{list-style-position:inside}
+.caller-mode .callerHud.is-compact>.callerHudTop~:not(.callerCommandDesk):not(.callerToolHint):not(.callerToolSettings):not(.callerActionTools):not(#callerOperations):not(.callerRoundClock):not(.callerHudControls):not(.callerRosterPanel):not(small):not(.callerToolsPanel){display:none}
+
+/* The template shelf must remain a real, readable grid inside the narrow sidebar. */
+.templatecards>.templatecardsContent{display:block;min-width:0;padding:0 9px 10px}
+.templatecardsContent>label{display:block;margin:7px 0;color:#8e9b90;font-size:10px;line-height:1.4}
+.templatecardsContent>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:6px;min-width:0}
+.templatecardsContent>div>button{width:100%;min-width:0;min-height:34px;padding:7px 8px;text-align:left;white-space:normal;line-height:1.25;font-size:10px;overflow-wrap:anywhere}
+.objectSizeEditor{margin:8px 0;padding:8px;border:1px solid #35443a;border-radius:5px;background:#131a15}
+.objectSizeEditor>label{display:block;margin-bottom:6px;color:#a6bd94}
+.objectSizeRow{display:grid;grid-template-columns:minmax(0,1fr) 92px;align-items:center;gap:8px;margin:5px 0;color:#bac6b9;font-size:10px}
+.objectSizeRow input{width:100%;min-width:0;padding:5px 6px;font-size:10px}
+.objectSizePair{grid-template-columns:1fr 1fr;gap:7px}
+.objectSizePair label{display:grid;gap:4px;color:#bac6b9;font-size:9px}
+.selectionBox{position:fixed;pointer-events:none}
+.objectSizeRow[hidden],.objectSizeEditor[hidden]{display:none!important}
