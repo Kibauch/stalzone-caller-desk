@@ -1,6 +1,6 @@
 {
   "name": "stalzone-caller-desk",
-  "version": "1.0.110",
+  "version": "1.0.111",
   "description": "Offline tactical board for STALZONE clan wars",
   "main": "main.cjs",
   "scripts": {
@@ -34,7 +34,7 @@
       "icon": "build/icon.ico"
     },
     "portable": {
-      "artifactName": "SHTAB-Caller-Desk-Portable-v110.exe"
+      "artifactName": "SHTAB-Caller-Desk-Portable-v111.exe"
     }
   },
   "allowScripts": {
